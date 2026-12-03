@@ -1,10 +1,18 @@
-# show() — Practice Questions
+# Day 1 — PySpark Interview Practice
+## Module 1: DataFrame Basics
+### Topic: `show()`
 
-## Session 1 — Basic Usage
+## Dataset
 
-Use this DataFrame:
+Use the following DataFrame for all five questions.
 
 ```python
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder \
+    .appName("DailyPySparkPractice") \
+    .getOrCreate()
+
 data = [
     (101, "Amit", "Pune", 50000),
     (102, "Sneha", "Mumbai", 65000),
@@ -14,52 +22,70 @@ data = [
 ]
 
 columns = ["emp_id", "name", "city", "salary"]
+
 df = spark.createDataFrame(data, columns)
 ```
 
-### Question 1 — Conceptual
-1. What does `show()` display?
-2. How many rows does it display by default?
-3. What does `show()` return?
-4. What happens when `df.show(3)` is executed?
+## Question 1 — Conceptual
 
-### Question 2 — Code Writing
-1. Display the DataFrame.
+What is the purpose of the `show()` method in PySpark?
+
+Explain:
+
+1. What does it display?
+2. How many rows does it display by default?
+3. Does it return a new DataFrame or display the data?
+4. What happens when we call `df.show(3)`?
+
+## Question 2 — Code Writing
+
+Write PySpark code to:
+
+1. Display the DataFrame using `show()`.
 2. Display only the first 3 rows.
 3. Display the first 3 rows without truncating column values.
 
-## Session 2 — Truncation and Formatting
+Use only the `show()` method for this question.
 
-Use this DataFrame:
+## Question 3 — Output Prediction
+
+What will be displayed when the following code executes?
 
 ```python
-data = [
-    (101, "Amit Sharma", "Pune"),
-    (102, "Sneha Patil", "Mumbai"),
-    (103, "Rahul Verma", "Bangalore"),
-    (104, "Priya Deshmukh", "Hyderabad"),
-    (105, "Neha Kulkarni", "Chennai")
-]
-
-columns = ["emp_id", "name", "city"]
-df = spark.createDataFrame(data, columns)
+df.show(2)
 ```
 
-### Question 1 — Understanding and Code Writing
-1. Explain the difference between `df.show(3, truncate=True)` and `df.show(3, truncate=False)`.
-2. What is the default value of `truncate`?
-3. Does `truncate=False` modify the DataFrame?
-4. What does `truncate=10` do?
-5. Write code to display 4 rows without truncation.
-6. Write code to display 4 rows with a maximum display width of 10.
-7. Write code to display 2 rows vertically.
+Write the expected output, including column names and the two employee records.
 
-### Question 2 — Practical ETL and Interview Challenge
-You receive employee data with long names and city values.
-1. Write code to display 5 rows with complete values visible.
-2. Explain why display truncation does not truncate the stored data.
-3. Why is inspecting a limited number of rows preferable to displaying millions?
-4. Explain each argument in `df.show(3, False, 100)`.
-5. Is that call valid?
-6. What changes if the third argument is `20`?
-7. Does changing display width modify the DataFrame?
+Also answer:
+
+- Will Spark display the first two records in the same order as they appear in the original data list in this example?
+
+## Question 4 — Practical ETL Scenario
+
+You receive a source DataFrame containing 10 million employee records from an external system.
+
+Before performing transformations, you want to inspect a few records to understand the incoming data.
+
+Write PySpark code to:
+
+1. Display 5 records.
+2. Display all column values without truncation.
+
+Explain why inspecting a few records is more practical than displaying the entire DataFrame.
+
+## Question 5 — Interview Challenge
+
+Consider the following code:
+
+```python
+df.show(3)
+df.show(3)
+```
+
+Answer:
+
+1. Will both calls display the same records in this example?
+2. Is the row order guaranteed by Spark if we do not explicitly sort the DataFrame?
+3. Does calling `show()` modify the original DataFrame?
+4. Is `show()` a transformation or an action?
